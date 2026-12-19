@@ -2,7 +2,7 @@ FROM phpdockerio/php:8.5-fpm
 
 ENV PHP_VERSION=8.5
 # First Ondřej Surý PPA revision with the fix for CVE-2026-109618 / CVE-2026-109619
-ENV PHP_MIN_REVISION=8.5.12
+ENV PHP_MIN_REVISION=8.5.14
 ENV PHP_CONFIG_PATH=/etc/php/8.5
 ENV PACKAGES="vim golang-go git subversion mysql-client php8.5-memcached php8.5-mysql php8.5-intl php8.5-redis php8.5-xdebug php8.5-bcmath php8.5-gd php8.5-soap"
 ENV PHPUNIT_URL="https://phar.phpunit.de/phpunit-12.phar"
@@ -33,7 +33,7 @@ COPY conf/php-fpm-8.5.conf $PHP_CONFIG_PATH/fpm/
 RUN mkdir -p /var/www/html
 
 ### Install sendmail for use with mailhog
-ENV GOPATH /tmp
+ENV GOPATH=/tmp
 RUN cd /tmp \
     && go install github.com/mailhog/mhsendmail@v0.2.0 \
     && cp /tmp/bin/mhsendmail /usr/local/bin
