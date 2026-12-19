@@ -2,7 +2,7 @@ FROM phpdockerio/php:8.2-fpm
 
 ENV PHP_VERSION=8.2
 # First Ondřej Surý PPA revision with the fix for CVE-2026-109618 / CVE-2026-109619
-ENV PHP_MIN_REVISION=8.2.35
+ENV PHP_MIN_REVISION=8.2.37
 ENV PHP_CONFIG_PATH=/etc/php/8.2
 ENV PACKAGES="vim golang-go git subversion mysql-client php8.2-memcached php8.2-mysql php8.2-intl php8.2-redis php8.2-xdebug php8.2-bcmath php8.2-gd php8.2-soap"
 ENV PHPUNIT_URL="https://phar.phpunit.de/phpunit-10.phar"
