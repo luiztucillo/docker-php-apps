@@ -33,7 +33,7 @@ COPY conf/php-fpm-8.5.conf $PHP_CONFIG_PATH/fpm/
 RUN mkdir -p /var/www/html
 
 ### Install sendmail for use with mailhog
-ENV GOPATH /tmp
+ENV GOPATH=/tmp
 RUN cd /tmp \
     && go install github.com/mailhog/mhsendmail@v0.2.0 \
     && cp /tmp/bin/mhsendmail /usr/local/bin

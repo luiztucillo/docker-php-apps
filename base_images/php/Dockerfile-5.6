@@ -47,7 +47,7 @@ COPY conf/php-fpm.conf $PHP_CONFIG_PATH/fpm/
 RUN mkdir -p /var/www/html /var/log/php-fpm
 
 ### Install sendmail for use with mailhog
-ENV GOPATH /tmp
+ENV GOPATH=/tmp
 RUN cd /tmp \
     && go install github.com/mailhog/mhsendmail@v0.2.0 \
     && cp /tmp/bin/mhsendmail /usr/local/bin
